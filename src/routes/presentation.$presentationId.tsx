@@ -1,5 +1,6 @@
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '#/components/ui/alert-dialog';
 import { Button } from '#/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#/components/ui/dropdown-menu';
 import { Label } from '#/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#/components/ui/select';
 import { Slider } from '#/components/ui/slider';
@@ -11,9 +12,11 @@ import { SlideshowModal } from '#/features/presentation/components/slideshow-mod
 import { LAYOUT_OPTIONS, SLIDE_STYLES, TONE_OPTIONS } from '#/features/presentation/constant/presentation-option';
 import { useFullscreen } from '#/features/presentation/hooks/use-fullscreen';
 import { usePresentationDetail } from '#/features/presentation/hooks/usePresentation-detail';
+import { exportpdf } from '#/features/presentation/services/export-pdf';
+import { exportPresentation } from '#/features/presentation/services/export-ppt';
 import { presentationThumbnailUrl } from '#/features/presentation/utils/thumbnail-url';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { ArrowLeft, ChevronLeft, ChevronRight, Download, Maximize, Play, RefreshCw, Save, Trash2 } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Download, Files, FileTextIcon, Maximize, Play, RefreshCw, Save, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 
 export const Route = createFileRoute('/presentation/$presentationId')({
@@ -126,18 +129,31 @@ function RouteComponent() {
                     <Play className="size-4" />
                     <span className="hidden sm:inline">Slideshow</span>
                   </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="rounded-xl gap-1"
-                    onClick={() => { }}
-                    disabled={isExporting}
-                  >
-                    <Download className="size-4" />
-                    <span className="hidden sm:inline">
-                      {isExporting ? 'Exporting…' : 'Export'}
-                    </span>
-                  </Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="rounded-xl gap-1"
+                        disabled={isExporting}
+                      >
+                        <Download className="size-4" />
+                        <span className="hidden sm:inline">
+                          {isExporting ? 'Exporting…' : 'Export'}
+                        </span>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem onClick={() => exportPresentation(data!)}>
+                        <Files />
+                        PPT
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => exportpdf(data!)}>
+                        <FileTextIcon />
+                        PDF
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </>
               )}
               <Button
@@ -205,10 +221,13 @@ function RouteComponent() {
                   </Label>
                   <Slider
                     value={[form.slideCount]}
-                    onValueChange={([v]) =>
+                    onValueChange={(value) =>
                       setForm((s) => ({
                         ...s,
-                        slideCount: v,
+                        slideCount:
+                          typeof value === 'number'
+                            ? value
+                            : (value[0] ?? s.slideCount),
                       }))
                     }
                     min={3}
