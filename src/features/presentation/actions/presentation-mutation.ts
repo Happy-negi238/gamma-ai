@@ -8,6 +8,7 @@ import { authFnMiddleware } from '#/middlewares/auth';
 import { prisma } from '#/db';
 import { generateSlug } from 'random-word-slugs';
 import { PresentationStatus } from '#/generated/prisma/enums';
+import { inngest } from '#/integrations/inngest/client';
 
 export const createPresentation = createServerFn({ method: 'POST' })
   .validator((data: unknown) => createPresentationInputSchema.parse(data))
@@ -29,6 +30,10 @@ export const createPresentation = createServerFn({ method: 'POST' })
     });
 
     // TODO: setup inngest
+    await inngest.send({
+      name: 'presentation/generate',
+      data: { presentationId: presentation.id },
+    });
 
     return presentation;
   });
