@@ -3,10 +3,16 @@ import { Label } from '#/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#/components/ui/select';
 import { Slider } from '#/components/ui/slider';
 import { Textarea } from '#/components/ui/textarea';
+import { toast } from '#/components/ui/toast';
+import { createPresentation } from '#/features/presentation/actions/presentation-mutation';
+import { listPresentation } from '#/features/presentation/actions/presentation-query';
+import { PresentationListSection } from '#/features/presentation/components/presentation-list-section';
 import { LAYOUT_OPTIONS, SLIDE_STYLES, TONE_OPTIONS } from '#/features/presentation/constant/presentation-option';
 import { PRESENTATION_TEMPLATES } from '#/features/presentation/constant/presentation-template';
+import { presentationQueryKeys } from '#/features/presentation/hooks/query-keys';
 import { getSession } from '#/lib/auth.functions'
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
 import { Wand2 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -44,9 +50,62 @@ function Home() {
     layout: 'balanced',
   })
 
+  const { data: presentations = [], isPending: listPending } = useQuery({
+    queryKey: presentationQueryKeys.list(),
+    queryFn: () => listPresentation()
+  })
+
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const createMut = useMutation({
+    mutationFn: async () => createPresentation({
+      data: {
+        prompt: form.content.trim(),
+        slideCount: form.slideCount,
+        style: form.style,
+        tone: form.tone,
+        layout: form.layout,
+      }
+    }),
+    onSuccess: (presentation) => {
+      toast.add({
+        type: "success",
+        title: 'Presentation created',
+      }),
+        queryClient.invalidateQueries({ queryKey: presentationQueryKeys.list() }),
+        navigate({
+          to: '/presentation/$presentationId',
+          params: { presentationId: presentation.id }
+        })
+    },
+    onError: (error) => {
+      toast.add({
+        type: 'error',
+        title: 'Error creating presentation',
+      })
+    }
+  });
+
+  const handleCreate = () => {
+    if (!form.content.trim()) {
+      toast.add({
+        type: 'error',
+        title: 'Content is required',
+      })
+      return;
+    }
+    createMut.mutate();
+  }
+
   return (
     <main className="min-h-screen pt-24 pb-12 px-4">
       <div className="max-w-4xl mx-auto">
+
+        <PresentationListSection
+          presentations={presentations}
+          isPending={listPending}
+        />
+
         <div className="text-center mb-10">
           <h1 className="text-4xl md:text-5xl font-bold mb-3 mt-10">
             What do you want to{' '}
@@ -178,7 +237,11 @@ function Home() {
           </div>
 
           <div className='flex justify-end pt-2'>
-            <Button size="lg" className="rounded-xl px-6 py-5 gap-2 font-semibold">
+            <Button
+              size="lg"
+              onClick={handleCreate}
+              disabled={createMut.isPending || !form.content.trim()}
+              className="rounded-xl px-6 py-5 gap-2 font-semibold">
               <Wand2 className="size-4" />
               Generate PPT
             </Button>
