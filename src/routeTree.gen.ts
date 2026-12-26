@@ -16,7 +16,6 @@ import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as ApiInngestRouteImport } from './routes/api/inngest'
 import { Route as PresentationPresentationIdRouteImport } from './routes/presentation.$presentationId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as ApiPdfPdfRouteImport } from './routes/api/pdf/pdf'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,11 +52,6 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPdfPdfRoute = ApiPdfPdfRouteImport.update({
-  id: '/api/pdf/pdf',
-  path: '/api/pdf/pdf',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -66,7 +60,6 @@ export interface FileRoutesByFullPath {
   '/api/inngest': typeof ApiInngestRoute
   '/presentation/$presentationId': typeof PresentationPresentationIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/pdf/pdf': typeof ApiPdfPdfRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -75,7 +68,6 @@ export interface FileRoutesByTo {
   '/api/inngest': typeof ApiInngestRoute
   '/presentation/$presentationId': typeof PresentationPresentationIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/pdf/pdf': typeof ApiPdfPdfRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -86,7 +78,6 @@ export interface FileRoutesById {
   '/api/inngest': typeof ApiInngestRoute
   '/presentation/$presentationId': typeof PresentationPresentationIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/pdf/pdf': typeof ApiPdfPdfRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -97,7 +88,6 @@ export interface FileRouteTypes {
     | '/api/inngest'
     | '/presentation/$presentationId'
     | '/api/auth/$'
-    | '/api/pdf/pdf'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -106,7 +96,6 @@ export interface FileRouteTypes {
     | '/api/inngest'
     | '/presentation/$presentationId'
     | '/api/auth/$'
-    | '/api/pdf/pdf'
   id:
     | '__root__'
     | '/'
@@ -116,7 +105,6 @@ export interface FileRouteTypes {
     | '/api/inngest'
     | '/presentation/$presentationId'
     | '/api/auth/$'
-    | '/api/pdf/pdf'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -126,7 +114,6 @@ export interface RootRouteChildren {
   ApiInngestRoute: typeof ApiInngestRoute
   PresentationPresentationIdRoute: typeof PresentationPresentationIdRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
-  ApiPdfPdfRoute: typeof ApiPdfPdfRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -180,13 +167,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/pdf/pdf': {
-      id: '/api/pdf/pdf'
-      path: '/api/pdf/pdf'
-      fullPath: '/api/pdf/pdf'
-      preLoaderRoute: typeof ApiPdfPdfRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -209,7 +189,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiInngestRoute: ApiInngestRoute,
   PresentationPresentationIdRoute: PresentationPresentationIdRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
-  ApiPdfPdfRoute: ApiPdfPdfRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

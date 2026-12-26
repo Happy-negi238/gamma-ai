@@ -12,11 +12,10 @@ import { SlideshowModal } from '#/features/presentation/components/slideshow-mod
 import { LAYOUT_OPTIONS, SLIDE_STYLES, TONE_OPTIONS } from '#/features/presentation/constant/presentation-option';
 import { useFullscreen } from '#/features/presentation/hooks/use-fullscreen';
 import { usePresentationDetail } from '#/features/presentation/hooks/usePresentation-detail';
-import { exportpdf } from '#/features/presentation/services/export-pdf';
 import { exportPresentation } from '#/features/presentation/services/export-ppt';
 import { presentationThumbnailUrl } from '#/features/presentation/utils/thumbnail-url';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { ArrowLeft, ChevronLeft, ChevronRight, Download, Files, FileTextIcon, Maximize, Play, RefreshCw, Save, Trash2 } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Download, Files, Maximize, Play, RefreshCw, Save, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 
 export const Route = createFileRoute('/presentation/$presentationId')({
@@ -147,10 +146,6 @@ function RouteComponent() {
                       <DropdownMenuItem onClick={() => exportPresentation(data!)}>
                         <Files />
                         PPT
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => exportpdf(data!)}>
-                        <FileTextIcon />
-                        PDF
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
