@@ -123,7 +123,7 @@ function RouteComponent() {
                     variant="outline"
                     size="sm"
                     className="rounded-xl gap-1"
-                    onClick={() => { }}
+                    onClick={() => setShowSlideshow(true)}
                   >
                     <Play className="size-4" />
                     <span className="hidden sm:inline">Slideshow</span>
@@ -151,7 +151,7 @@ function RouteComponent() {
                   </DropdownMenu>
                 </>
               )}
-              <Button
+              {/* <Button
                 variant="outline"
                 size="sm"
                 className="rounded-xl gap-1"
@@ -164,7 +164,7 @@ function RouteComponent() {
                 <span className="hidden sm:inline">
                   {isGenerating ? 'Generating…' : 'Regenerate'}
                 </span>
-              </Button>
+              </Button> */}
               <Button
                 variant="ghost"
                 size="sm"
@@ -438,7 +438,7 @@ function RouteComponent() {
             <h2 className="font-medium text-sm px-2 pb-3 text-muted-foreground">
               Slides
             </h2>
-            <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent pr-2 -mr-2 space-y-4 max-h-[calc(100vh-14rem)]">
+            <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent p-2 -mr-2 space-y-4 max-h-[calc(100vh-14rem)]">
               {slides.map((slide, i) => (
                 <SlideCard
                   key={slide.id}
